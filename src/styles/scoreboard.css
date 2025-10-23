@@ -1,0 +1,225 @@
+/* Tennis Scoreboard Collapsing Animation Styles */
+
+.scoreboard-container {
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.match-point-label {
+  background-color: #1e3a5f;
+  color: white;
+  padding: 0.5rem 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+  border-radius: 4px 4px 0 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.scoreboard-main {
+  display: flex;
+  background-color: #f8f9fa;
+  border-radius: 0 0 4px 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.player-names-section {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  min-width: 200px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: right center;
+}
+
+.player-name {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2563eb;
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.player-name.player-b {
+  border-bottom: none;
+}
+
+.game-scores-section {
+  display: flex;
+  flex-direction: column;
+  background-color: #1e3a5f;
+  min-width: 80px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.05s;
+}
+
+.game-score {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.game-score.game-score-b {
+  border-bottom: none;
+}
+
+.set-scores-section {
+  display: flex;
+  flex-direction: column;
+  background-color: #4a90e2;
+  min-width: 70px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+  transform-origin: left center;
+}
+
+.set-score {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.set-score.set-score-b {
+  border-bottom: none;
+}
+
+.extra-set-section {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  min-width: 70px;
+  border-left: 1px solid #e5e7eb;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+  transform-origin: left center;
+}
+
+.extra-set {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.extra-set.extra-set-b {
+  border-bottom: none;
+}
+
+/* Collapsed State - All elements collapse to center */
+.scoreboard-container.collapsed .match-point-label {
+  opacity: 0;
+  transform: scale(0.3) translateY(20px);
+}
+
+.scoreboard-container.collapsed .player-names-section {
+  transform: translateX(100px) scaleX(0.1);
+  opacity: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.scoreboard-container.collapsed .player-name {
+  transform: translateX(50px);
+  opacity: 0;
+}
+
+.scoreboard-container.collapsed .game-scores-section {
+  transform: scaleX(1.2);
+}
+
+.scoreboard-container.collapsed .game-score {
+  transform: scale(0.9);
+}
+
+.scoreboard-container.collapsed .set-scores-section {
+  transform: translateX(-80px) scaleX(0.1);
+  opacity: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.scoreboard-container.collapsed .set-score {
+  transform: translateX(-50px);
+  opacity: 0;
+}
+
+.scoreboard-container.collapsed .extra-set-section {
+  transform: translateX(-150px) scaleX(0.1);
+  opacity: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.scoreboard-container.collapsed .extra-set {
+  transform: translateX(-80px);
+  opacity: 0;
+}
+
+/* Expanded State - Default visible state */
+.scoreboard-container.expanded .match-point-label {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.scoreboard-container.expanded .player-names-section {
+  transform: translateX(0) scaleX(1);
+  opacity: 1;
+}
+
+.scoreboard-container.expanded .player-name {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.scoreboard-container.expanded .game-scores-section {
+  transform: scaleX(1);
+}
+
+.scoreboard-container.expanded .game-score {
+  transform: scale(1);
+}
+
+.scoreboard-container.expanded .set-scores-section {
+  transform: translateX(0) scaleX(1);
+  opacity: 1;
+}
+
+.scoreboard-container.expanded .set-score {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.scoreboard-container.expanded .extra-set-section {
+  transform: translateX(0) scaleX(1);
+  opacity: 1;
+}
+
+.scoreboard-container.expanded .extra-set {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Hover effects for interactivity */
+.scoreboard-container.expanded .player-name:hover {
+  background-color: #f0f7ff;
+}
+
+.scoreboard-container.expanded .game-score:hover {
+  background-color: #2d5280;
+}
+
+.scoreboard-container.expanded .set-score:hover {
+  background-color: #5fa3ef;
+}
